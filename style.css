@@ -186,6 +186,35 @@ p {
 
 section#services { }
 section#groups { }
+
+/* Every slide is the same height, so the page doesn't shift between images */
+.group-slide {
+    --slide-height: 500px;
+    height: var(--slide-height);
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.group-slide img {
+    display: block;
+    max-width: 100%;
+    max-height: var(--slide-height);
+    transition: filter 0.3s;
+}
+
+.group-slide a:hover img,
+.group-slide a:focus-visible img {
+    filter: brightness(0.6);
+}
+
+@media (max-width: 767.98px) {
+    .group-slide {
+        --slide-height: 400px;
+    }
+}
 section#insurance { }
 section#contact {
     text-align: center;
