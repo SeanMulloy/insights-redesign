@@ -8,3 +8,15 @@ window.addEventListener('scroll', function() {
   }
   prevScrollpos = currentScrollPos;
 }, { passive: true });
+
+
+var consultBtn = document.getElementById("consult-btn");
+var smallScreen = window.matchMedia("(max-width: 991.98px)"); 
+document.addEventListener('click', function(e) {
+  if (!consultBtn.contains(e.target)) {
+    consultBtn.classList.remove("expanded");
+  } else if (smallScreen.matches && !consultBtn.classList.contains("expanded")) {
+    e.preventDefault();
+    consultBtn.classList.add("expanded");
+  }
+});
