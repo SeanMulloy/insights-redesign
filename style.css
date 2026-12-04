@@ -129,12 +129,12 @@ section {
 }
 .wb {
     background-image: url('./assets/gradient_small_wb.png');
-    height: 120px;
+    height: 60px;
 }
 
 .bw {
     background-image: url('./assets/gradient_small_bw.png');
-    height: 120px;
+    height: 60px;
 }
 
 
@@ -197,4 +197,59 @@ section#contact {
     border-radius: 20px;
     padding: 10px;
     margin: 10px;
+}
+
+/* --- Floating Consultation Button --- */
+
+#consult-btn {
+    position: fixed;
+    bottom: 10%;
+    right: 10%;
+    width: 16vw;
+    font-size: 1.2rem;
+    z-index: 900; /* above content, below navbar */
+}
+
+.consult-icon {
+    display: none;
+}
+
+/* Collapses to a "+" at the same width the navbar collapses */
+@media (max-width: 991.98px) {
+    #consult-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        min-width: 56px;
+        height: 56px;
+        padding: 0;
+        border-radius: 28px;
+        white-space: nowrap;
+        transition: padding 0.3s, background-color 0.15s;
+    }
+
+    .consult-icon {
+        display: block;
+        font-size: 2rem;
+        line-height: 1;
+    }
+
+    .consult-label {
+        max-width: 0;
+        overflow: hidden;
+        transition: max-width 0.3s;
+    }
+
+    #consult-btn.expanded {
+        padding: 0 20px;
+    }
+
+    #consult-btn.expanded .consult-icon {
+        display: none;
+    }
+
+    #consult-btn.expanded .consult-label {
+        max-width: 280px;
+    }
 }
